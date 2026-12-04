@@ -22,4 +22,8 @@ describe('toCloudKitConfigure', () => {
         expect(c.apiTokenAuth).toMatchObject({ apiToken: 't', persist: true, signInButton: { id: SIGN_IN_BUTTON_ID } });
         expect(c.environment).toBe('production');
     });
+    it('accepts the unprefixed CLOUDKIT_* names', () => {
+        const config = readCloudKitConfig({ CLOUDKIT_API_TOKEN: 'tok', CLOUDKIT_ENVIRONMENT: 'development' });
+        expect(config).toMatchObject({ apiToken: 'tok', environment: 'development', enabled: true });
+    });
 });

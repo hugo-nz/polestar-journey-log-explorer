@@ -6,6 +6,8 @@
  *   VITE_CLOUDKIT_CONTAINER    iCloud container id (Polaren's by default)
  *   VITE_CLOUDKIT_API_TOKEN    web API token from CloudKit Console
  *   VITE_CLOUDKIT_ENVIRONMENT  'production' (default) or 'development'
+ *
+ * The unprefixed CLOUDKIT_* names work too (exposed via envPrefix in vite.config.js).
  */
 export const DEFAULT_CONTAINER = 'iCloud.hventer.Polaren-V3';
 export const CLOUDKIT_JS_URL = 'https://cdn.apple-cloudkit.com/ck/2/cloudkit.js';
@@ -14,11 +16,13 @@ export const SIGN_OUT_BUTTON_ID = 'polaren-apple-sign-out';
 
 const ENVIRONMENTS = ['development', 'production'];
 
+const read = (env, name) => String(env[`VITE_CLOUDKIT_${name}`] || env[`CLOUDKIT_${name}`] || '').trim();
+
 export const readCloudKitConfig = (env = {}) => {
-    const apiToken = String(env.VITE_CLOUDKIT_API_TOKEN ?? '').trim();
-    const environment = String(env.VITE_CLOUDKIT_ENVIRONMENT ?? '').trim().toLowerCase();
+    const apiToken = read(env, 'API_TOKEN');
+    const environment = read(env, 'ENVIRONMENT').toLowerCase();
     return {
-        containerIdentifier: String(env.VITE_CLOUDKIT_CONTAINER ?? '').trim() || DEFAULT_CONTAINER,
+        containerIdentifier: read(env, 'CONTAINER') || DEFAULT_CONTAINER,
         apiToken,
         environment: ENVIRONMENTS.includes(environment) ? environment : 'production',
         enabled: apiToken.length > 0,

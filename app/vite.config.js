@@ -8,6 +8,8 @@ const base = process.env.BASE_PATH ?? (process.env.VERCEL ? '/' : '/polestar-jou
 export default defineConfig({
     plugins: [react()],
     base,
+    // CLOUDKIT_* so the CloudKit settings can be named without the VITE_ prefix (all are public).
+    envPrefix: ['VITE_', 'CLOUDKIT_'],
     build: {
         outDir: 'dist',
         assetsDir: 'assets',

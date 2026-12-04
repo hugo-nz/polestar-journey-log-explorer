@@ -107,6 +107,9 @@ the iCloud (Polaren) integration, set these environment variables (see
 | `VITE_CLOUDKIT_CONTAINER` | `iCloud.hventer.Polaren-V3` (default) |
 | `VITE_CLOUDKIT_ENVIRONMENT` | `production` (default) or `development` |
 
+The `VITE_` prefix is optional; `CLOUDKIT_API_TOKEN` and friends work too.
+Variables are read at build time, so redeploy after changing them.
+
 In [CloudKit Console](https://icloud.developer.apple.com/) for the container:
 create an API token under *Tokens & Keys* with **Sign In Callback:
 postMessage** and every site origin (production and preview domains) as
