@@ -187,8 +187,8 @@ See [ADR-0005](./adr/0005-experience-levels.md).
   1.2 MB minified (≈ 340 kB gzipped).
 - `deploy.yml` builds on release (or manually) and publishes `app/dist` to
   GitHub Pages under `/polestar-journey-log-explorer/`.
-- Vercel builds from the root `vercel.json` (`npm ci` and `npm run build` in
-  `app/`, output `app/dist`, SPA rewrite). `vite.config.js` uses base `/` when
+- Vercel builds with Root Directory `app` and the Vite preset;
+  `app/vercel.json` adds the SPA rewrite and asset caching. `vite.config.js` uses base `/` when
   `VERCEL` is set; `BASE_PATH` overrides either default.
 - The iCloud (Polaren) integration is enabled at build time by
   `VITE_CLOUDKIT_API_TOKEN` (see `app/.env.example`,

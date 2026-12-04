@@ -95,8 +95,9 @@ Click **Explore with sample data** to load a synthetic year of driving.
 
 ### Deploy on Vercel
 
-Import the repository in Vercel; `vercel.json` sets the install, build and
-output directory, and the app is served from the domain root. To switch on
+Import the repository in Vercel and set **Root Directory** to `app` (the Vite
+preset handles install and build; `app/vercel.json` adds the SPA rewrite and
+asset caching). The app is served from the domain root. To switch on
 the iCloud (Polaren) integration, set these environment variables (see
 `app/.env.example`):
 
