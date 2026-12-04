@@ -34,6 +34,15 @@ add exports over time, export the merged file in the original Journey Log
 format, export or import your settings, and delete everything behind a
 confirmation. Nothing leaves the browser.
 
+## ☁️ Polaren trips from iCloud
+
+If you use Polaren on your iPhone with
+iCloud sync on, **Sign in with Apple** on the start page and your trips load
+straight from your iCloud, with no export needed. The browser talks to Apple
+directly; there is no server in between. It is read-only, and Polaren does not
+record state of charge, so add an official export as well if you want SOC.
+See [ADR-0015](docs/adr/0015-icloud-sync-via-cloudkit-js.md).
+
 ## 🚗 Compared with real cars
 
 CO₂ and fuel comparisons use real Volvo S60, S90, V60, V90, XC60 and XC90
@@ -83,6 +92,25 @@ make check     # lint + test + build, the pull-request gate
 ```
 
 Click **Explore with sample data** to load a synthetic year of driving.
+
+### Deploy on Vercel
+
+Import the repository in Vercel; `vercel.json` sets the install, build and
+output directory, and the app is served from the domain root. To switch on
+the iCloud (Polaren) integration, set these environment variables (see
+`app/.env.example`):
+
+| Variable | Value |
+|---|---|
+| `VITE_CLOUDKIT_API_TOKEN` | API token from CloudKit Console |
+| `VITE_CLOUDKIT_CONTAINER` | `iCloud.hventer.Polaren-V3` (default) |
+| `VITE_CLOUDKIT_ENVIRONMENT` | `production` (default) or `development` |
+
+In [CloudKit Console](https://icloud.developer.apple.com/) for the container:
+create an API token under *Tokens & Keys* with **Sign In Callback:
+postMessage** and every site origin (production and preview domains) as
+allowed origins, and deploy the schema to production so `CD_TripRecord`
+exists there. Without the token the iCloud card is hidden.
 
 ## 📖 Documentation
 

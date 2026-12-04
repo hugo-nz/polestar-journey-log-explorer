@@ -58,7 +58,7 @@ function RouteArt() {
     );
 }
 
-function Landing({ onSourcesLoaded, onLoadSample, saved = null, onContinueSaved, onManageData }) {
+function Landing({ onSourcesLoaded, onLoadSample, saved = null, onContinueSaved, onManageData, icloud = null }) {
     const [helpOpened, setHelpOpened] = useState(false);
     const scheme = useComputedColorScheme('dark', { getInitialValueInEffect: false });
 
@@ -78,7 +78,7 @@ function Landing({ onSourcesLoaded, onLoadSample, saved = null, onContinueSaved,
                             Turn the spreadsheet your car emails you into something you actually want to look at: seasonality, charging habits, favourite places, and the trips that cost the most energy.
                         </Text>
                         <List spacing={6} size="sm" icon={<ThemeIcon size={18} radius="xl" variant="light" color="polestar"><IconShieldLock size={11} /></ThemeIcon>}>
-                            <List.Item>100 % client-side. Your file never leaves the browser.</List.Item>
+                            <List.Item>100 % client-side. Your file never leaves the browser{icloud ? '; iCloud trips go straight from Apple to this page' : ''}.</List.Item>
                             <List.Item>Works with the CSV and XLSX exports, in km or miles. Drop several; overlaps are de-duplicated.</List.Item>
                             <List.Item>Free and open source, AGPL-3.0.</List.Item>
                         </List>
@@ -110,9 +110,10 @@ function Landing({ onSourcesLoaded, onLoadSample, saved = null, onContinueSaved,
                         <Box display={{ base: 'none', md: 'block' }} style={{ position: 'absolute', inset: '-90px -40px', zIndex: 0, pointerEvents: 'none' }}>
                             <RouteArt />
                         </Box>
-                        <Box style={{ position: 'relative', zIndex: 1 }}>
+                        <Stack gap="md" style={{ position: 'relative', zIndex: 1 }}>
+                            {icloud}
                             <FileDropzone onSourcesLoaded={onSourcesLoaded} />
-                        </Box>
+                        </Stack>
                     </Box>
                 </Grid.Col>
             </Grid>

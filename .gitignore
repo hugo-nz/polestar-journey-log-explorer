@@ -29,3 +29,9 @@ lerna-debug.log*
 *.xlsx
 /screenshots/
 app/screenshots/
+
+# local environment
+.env
+.env.*
+!.env.example
+.vercel

@@ -18,6 +18,13 @@ make dev          # http://localhost:5173/polestar-journey-log-explorer/
 Click **Explore with sample data** to load a synthetic year of driving; no
 file needed.
 
+To try the iCloud (Polaren) sign-in locally, copy `app/.env.example` to
+`app/.env.local`, set `VITE_CLOUDKIT_API_TOKEN` (and
+`VITE_CLOUDKIT_ENVIRONMENT=development` for Xcode builds of Polaren), and add
+`http://localhost:5173` to the token's allowed origins in CloudKit Console.
+The services under `app/src/services/icloud/` are tested with record doubles;
+real `CD_TripRecord` data must be checked against an actual account.
+
 ## Everyday targets
 
 | Target | What it does |

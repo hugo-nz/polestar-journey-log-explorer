@@ -25,6 +25,9 @@ import { ROUTE_CACHE_KEY } from './services/map/RouteSnapper';
 import { useExperienceLevel, usePreferences } from './hooks/usePreferences';
 import { useUnitSystem } from './hooks/useUnitSystem';
 import { convertJourney, distanceUnitFor } from './services/units/UnitSystem';
+import { useICloudSync } from './hooks/useICloudSync';
+import { clearAllSyncCaches } from './services/icloud/PolarenCloudSync';
+import ICloudConnect from './components/icloud/ICloudConnect';
 
 const REPO_URL = 'https://github.com/Polestar-OSS/polestar-journey-log-explorer';
 
@@ -160,6 +163,18 @@ function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
+    // iCloud is one source that changes over time: each sync replaces the previous one. It goes first so
+    // its categories and notes win over the same trips in the saved snapshot (the merger keeps the first copy).
+    const applyICloudSource = useCallback((source) => {
+        setSources((current) => {
+            const isNew = !current.some((s) => s.icloud);
+            if (isNew) notifications.show({ title: `${source.data.length.toLocaleString()} trips from iCloud`, message: 'Synced from Polaren. Exports you add merge with them.', color: 'polestar' });
+            return [source, ...current.filter((s) => !s.icloud && !s.synthetic)];
+        });
+        setAddOpened(false);
+    }, []);
+    const icloud = useICloudSync({ ready: !restoring, onSource: applyICloudSource });
+
     const handleLoadSample = useCallback(() => {
         const sample = buildSampleJourneyLog();
         setSources([{ ...sample, fileName: 'Sample journey log (synthetic)', synthetic: true }]);
@@ -209,6 +224,7 @@ function App() {
     }, []);
 
     const handleClearAll = useCallback(() => {
+        clearAllSyncCaches();
         [PREFERENCES_STORAGE_KEY, ANNOTATIONS_STORAGE_KEY, ROUTE_CACHE_KEY, CONSENT_STORAGE_KEY, 'polestar-map-hint-seen'].forEach((k) => { try { localStorage.removeItem(k); } catch { /* storage unavailable */ } });
         store.clear().finally(() => window.location.reload());
     }, []);
@@ -240,7 +256,7 @@ function App() {
                 {restoring ? (
                     <Container size="xl" py={80}><Group justify="center"><Text size="sm" c="dimmed">Opening your saved journey…</Text></Group></Container>
                 ) : !journey ? (
-                    <Landing onSourcesLoaded={addSources} onLoadSample={handleLoadSample} saved={saved} onContinueSaved={handleContinueSaved} onManageData={() => setDataOpened(true)} />
+                    <Landing onSourcesLoaded={addSources} onLoadSample={handleLoadSample} saved={saved} onContinueSaved={handleContinueSaved} onManageData={() => setDataOpened(true)} icloud={icloud.enabled ? <ICloudConnect icloud={icloud} onOpen={icloud.reopen} /> : null} />
                 ) : (
                     <Container size="xl" px={{ base: 'sm', sm: 'md' }} py="lg" className="ps-fade">
                         <Dashboard
@@ -268,6 +284,7 @@ function App() {
                         Overlapping date ranges are fine: trips that appear in more than one file are counted once.
                     </Text>
                     <FileDropzone onSourcesLoaded={addSources} compact />
+                    {icloud.enabled && <ICloudConnect icloud={icloud} compact />}
                 </Stack>
             </Modal>
         </Box>

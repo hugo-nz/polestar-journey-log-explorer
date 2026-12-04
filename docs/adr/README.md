@@ -19,6 +19,7 @@ decisions get a new number; superseded ones are marked, never deleted.
 | [0012](./0012-units-at-the-boundary.md) | Metric/imperial is a preference applied once at the app boundary by one units module | Accepted |
 | [0013](./0013-journey-persistence.md) | The de-duplicated journey persists in the browser in the export format; settings export and import; confirmed deletion | Accepted |
 | [0014](./0014-first-party-consent.md) | Consent is first-party: one banner gating Google Analytics through Consent Mode, no hosted consent script | Accepted |
+| [0015](./0015-icloud-sync-via-cloudkit-js.md) | Polaren trips are read read-only from the user's private iCloud database with CloudKit JS; no iOS change, no server | Accepted |
 
 Template:
 

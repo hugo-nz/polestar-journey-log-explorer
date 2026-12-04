@@ -187,6 +187,12 @@ See [ADR-0005](./adr/0005-experience-levels.md).
   1.2 MB minified (≈ 340 kB gzipped).
 - `deploy.yml` builds on release (or manually) and publishes `app/dist` to
   GitHub Pages under `/polestar-journey-log-explorer/`.
+- Vercel builds from the root `vercel.json` (`npm ci` and `npm run build` in
+  `app/`, output `app/dist`, SPA rewrite). `vite.config.js` uses base `/` when
+  `VERCEL` is set; `BASE_PATH` overrides either default.
+- The iCloud (Polaren) integration is enabled at build time by
+  `VITE_CLOUDKIT_API_TOKEN` (see `app/.env.example`,
+  [ADR-0015](./adr/0015-icloud-sync-via-cloudkit-js.md)).
 - `ci.yml` runs lint (zero warnings), the unit suite, the build and a
   dependency audit on every pull request and push to `main`.
 
@@ -196,6 +202,11 @@ See [ADR-0005](./adr/0005-experience-levels.md).
   images and, only after the visitor accepts, Google Analytics (Consent
   Mode v2, analytics storage denied until then; [ADR-0014](./adr/0014-first-party-consent.md)).
   Tariff presets are bundled JSON and searched locally.
+- When iCloud is configured and the user signs in with Apple, the browser
+  loads CloudKit JS from Apple and reads Polaren's trips from the user's
+  private database. Nothing passes through a server of ours; a per-user sync
+  cache sits in `localStorage` and is removed on sign-out
+  ([ADR-0015](./adr/0015-icloud-sync-via-cloudkit-js.md)).
 - Road snapping on the map is opt-in behind an explicit consent dialog. It
   sends start/end coordinates rounded to four decimals to the public OSRM
   demo server, one request per unique pair, and caches responses in
